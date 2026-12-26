@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Inter Tight", "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Inter Tight", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-canvas: #F4F4F1;
+  --color-surface: #ECECE7;
+  --color-ink: #111310;
+  --color-ink-muted: #5A5E57;
+  --color-forest: #0B3B2B;
+  --color-forest-deep: #07291E;
+  --color-forest-bright: #12563F;
+  --color-lime: #D9FF2F;
+  --color-lime-soft: #E5FF6E;
+}
+
+@layer base {
+  html {
+    background-color: #F4F4F1;
+    color: #111310;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  html.dark {
+    background-color: #0B0D0A;
+    color: #F3F4EF;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Signature neon lime highlighter wash behind emerald accent word */
+.lime-highlight {
+  position: relative;
+  display: inline-block;
+  color: #0E4F33;
+  z-index: 1;
+}
+
+.dark .lime-highlight {
+  color: #D9FF2F;
+  text-shadow: 0 0 32px rgba(217, 255, 47, 0.25);
+}
+
+.lime-highlight::before {
+  content: "";
+  position: absolute;
+  left: -0.08em;
+  right: -0.06em;
+  top: 0.14em;
+  bottom: 0.08em;
+  background: linear-gradient(90deg, rgba(217, 255, 47, 0.42), rgba(217, 255, 47, 0.22));
+  border-radius: 0.14em;
+  z-index: -1;
+}
+
+.dark .lime-highlight::before {
+  background: linear-gradient(90deg, rgba(217, 255, 47, 0.16), rgba(16, 185, 129, 0.14));
+  border: 1px solid rgba(217, 255, 47, 0.18);
+}
+
+/* Live breathing ambient aura blobs behind hero */
+@keyframes float-orb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(32px, -24px, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-24px, 18px, 0) scale(0.95);
+  }
+}
+
+.animate-orb-slow {
+  animation: float-orb 16s ease-in-out infinite;
+}
+
+.animate-orb-slower {
+  animation: float-orb 22s ease-in-out infinite reverse;
+}
+
+/* Subtle dot-grid backdrop for light & dark canvas */
+.subtle-canvas-grid {
+  background-image: radial-gradient(rgba(17, 19, 16, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .subtle-canvas-grid {
+  background-image: radial-gradient(rgba(217, 255, 47, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Smooth infinite marquee for hero & gallery strips */
+@keyframes marquee-x {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 42s linear infinite reverse;
+}
+
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* Horizontal fade mask matching the reference showcase strips */
+.edge-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+/* Frosted glass folder tab overlay shape — light & dark variants */
+.folder-front {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 248, 246, 0.90) 0%,
+    rgba(242, 242, 238, 0.97) 58%,
+    rgba(238, 238, 234, 0.99) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 -10px 30px rgba(17, 19, 16, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .folder-front {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 32, 26, 0.92) 0%,
+    rgba(21, 24, 19, 0.97) 60%,
+    rgba(18, 21, 17, 0.99) 100%
+  );
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Glowing lime shadow utility */
+.lime-glow {
+  box-shadow: 0 0 28px rgba(217, 255, 47, 0.35), 0 8px 24px rgba(17, 19, 16, 0.14);
+}
+
+/* Subtle dot-grid texture for hero/dark cards */
+.subtle-dark-grid {
+  background-image:
+    radial-gradient(rgba(217, 255, 47, 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px, 64px 64px, 64px 64px;
+}
+
+/* Lanyard silk aura backdrop (CSS animated mesh matching c_11.jpg) */
+@keyframes aura-shift {
+  0%, 100% {
+    background-position: 20% 30%, 80% 70%, 50% 50%;
+  }
+  50% {
+    background-position: 35% 65%, 65% 25%, 50% 50%;
+  }
+}
+
+.lanyard-aura {
+  background-color: #09180D;
+  background-image:
+    radial-gradient(circle at 25% 22%, rgba(217, 255, 47, 0.92) 0%, rgba(164, 224, 34, 0.55) 26%, transparent 56%),
+    radial-gradient(circle at 80% 78%, rgba(34, 197, 94, 0.72) 0%, rgba(11, 59, 43, 0.65) 38%, transparent 66%),
+    radial-gradient(circle at 60% 30%, rgba(217, 255, 47, 0.35) 0%, transparent 48%);
+  background-size: 160% 160%;
+  animation: aura-shift 9s ease-in-out infinite;
+}
+
+/* Notched FAQ accordion header cut matching c_17.jpg */
+.faq-card-shell {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ECECE7;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0F120E;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B211A;
+  border-radius: 999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #2C382A;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0B3B2B;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #D9FF2F;
+}
+
+/* Hide scrollbar for clean strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
