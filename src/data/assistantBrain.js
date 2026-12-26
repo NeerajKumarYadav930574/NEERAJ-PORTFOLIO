@@ -43,7 +43,7 @@ const KNOWLEDGE_BASE = [
     priority: 4,
     patterns: [/cliniq|diabet|hba1c|kidney|health\s?care|doctor|medical|hospital|patient/i],
     answer: () =>
-      `ClinIQ+ (ClinIQ) is Neeraj's award-winning AI healthcare platform presented at Health-a-thon 2026, IIT Bombay (Top 30 Finalist, Special Recognition & ₹1,00,000 prize). It consolidates patient records, HbA1c trend curves, diabetes classification, kidney-risk analytics, and reports in one clinician dashboard.`,
+      `ClinIQ+ (ClinIQ) is Neeraj's award-winning AI healthcare platform presented at Health-a-thon 2026, IIT Bombay (Top 30 Finalist, Special Recognition & ₹1,00,000 prize). It consolidates patient records, HbA1c trend curves, diabetes classification, kidney-risk analytics, and reports in one clinician dashboard. Live demo: https://diabetes-care-assistant-f1c5203c2b56.herokuapp.com/`,
   },
   {
     id: 'cyberforge',

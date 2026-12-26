@@ -30,6 +30,7 @@ export const PROJECTS = [
     gallery: ['/images/silent-guard.jpg', '/images/cliniq-plus.jpg', '/images/skycast-pro.jpg'],
     glow: 'rgba(16, 185, 129, 0.42)',
     github: 'https://github.com/NeerajKumarYadav930574',
+    live: 'https://diabetes-care-assistant-f1c5203c2b56.herokuapp.com/',
     description:
       'Award-winning centralized AI-powered clinical support platform presented at Health-a-thon 2026, IIT Bombay (Top 30 Finalist, Special Recognition & ₹1,00,000 cash prize). Helps doctors monitor diabetes patients effortlessly—bringing patient records, HbA1c trends, diabetes types, kidney-risk insights, reports, and analytics into one calm interface.',
     highlights: [

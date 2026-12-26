@@ -79,6 +79,16 @@ export function FooterSection({ istTime, ghStats, onOpenContact, onOpenResume, o
               </li>
               <li>
                 <a
+                  href="https://diabetes-care-assistant-f1c5203c2b56.herokuapp.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#D9FF2F] transition-colors"
+                >
+                  ClinIQ+ <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://cyberforge-kappa.vercel.app"
                   target="_blank"
                   rel="noreferrer"
