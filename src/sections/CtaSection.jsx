@@ -20,7 +20,10 @@ export function CtaSection({ onOpenContact }) {
       <div className="relative rounded-[28px] bg-[#111310] dark:bg-[#131712] text-white px-6 sm:px-10 py-12 sm:py-16 text-center subtle-dark-grid border border-transparent dark:border-white/10 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
         <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[180px] bg-[#D9FF2F]/12 blur-[90px] rounded-full" />
 
-        <div className="relative z-10 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white text-[#111310] text-xs font-medium shadow-md mb-6">
+        <div className="pointer-events-none hidden sm:block absolute -top-20 -left-20 w-64 h-64 rounded-full border border-dashed border-[#D9FF2F]/16" />
+        <div className="pointer-events-none hidden sm:block absolute -bottom-24 -right-20 w-72 h-72 rounded-full border border-white/[0.06]" />
+
+        <div className="relative z-10 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white text-[#111310] text-xs font-medium shadow-md mb-5">
           <span className="flex -space-x-1.5">
             <span className="w-4 h-4 rounded-full bg-[#0B3B2B] border border-white" />
             <span className="w-4 h-4 rounded-full bg-[#D9FF2F] border border-white" />

@@ -22,6 +22,10 @@ export function HighlightsSection() {
         onPointerLeave={() => setHlSpot((s) => ({ ...s, active: false }))}
         className="relative rounded-[28px] bg-[#111310] dark:bg-[#131712] text-white px-6 sm:px-10 py-12 sm:py-16 text-center subtle-dark-grid border border-transparent dark:border-white/10 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.24)]"
       >
+        {/* Subtle dashed wireframe orbital accent mirroring reference */}
+        <div className="pointer-events-none hidden sm:block absolute -top-24 -right-24 w-72 h-72 rounded-full border border-dashed border-[#D9FF2F]/18" />
+        <div className="pointer-events-none hidden sm:block absolute -bottom-28 -left-24 w-64 h-64 rounded-full border border-white/[0.06]" />
+
         {/* Live cursor spotlight */}
         <div
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"

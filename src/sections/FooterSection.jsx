@@ -4,7 +4,7 @@ import { PROFILE } from '../data/portfolioData';
 import { BrandMark } from '../components/BrandMark';
 import { DotMatrixWordmark } from '../components/DotMatrixWordmark';
 
-export function FooterSection({ istTime, ghStats, onOpenContact, onOpenResume }) {
+export function FooterSection({ istTime, ghStats, onOpenContact, onOpenResume, onReplayIntro }) {
   return (
     <footer className="bg-[#111310] dark:bg-[#070907] text-white -mt-10 pt-24 pb-4 overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -129,13 +129,23 @@ export function FooterSection({ istTime, ghStats, onOpenContact, onOpenResume })
               {ghStats.repos} Repos · {ghStats.followers} Followers
             </span>
           </div>
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="inline-flex items-center gap-1.5 hover:text-[#D9FF2F] transition-colors cursor-pointer"
-          >
-            Back to top
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-5">
+            {onReplayIntro && (
+              <button
+                onClick={onReplayIntro}
+                className="hover:text-[#D9FF2F] transition-colors cursor-pointer"
+              >
+                Replay intro ↺
+              </button>
+            )}
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex items-center gap-1.5 hover:text-[#D9FF2F] transition-colors cursor-pointer"
+            >
+              Back to top
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
 

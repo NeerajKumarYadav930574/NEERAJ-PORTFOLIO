@@ -72,7 +72,9 @@ export function AboutSection({ loaded = true, istTime, repoCount, onOpenContact,
             </div>
 
             <h1 className="font-display text-[clamp(2.15rem,4.7vw,3.65rem)] font-medium leading-[1.12] tracking-[-0.035em] text-[#111310] dark:text-white">
-              <span className="block">Hello,</span>
+              <span className="block font-script text-[1.18em] font-bold text-[#0E4F33] dark:text-[#D9FF2F] leading-[0.95] -mb-1">
+                Hello,
+              </span>
               <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-2 mt-1">
                 <span className="whitespace-nowrap">I&apos;m</span>
                 {/* Explosive neon-lime spotlight badge around Neeraj Kumar Yadav */}

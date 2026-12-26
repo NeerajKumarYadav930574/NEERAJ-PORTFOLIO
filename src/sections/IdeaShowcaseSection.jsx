@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { HERO_STRIP, PROJECTS } from '../data/portfolioData';
 
+const ROTATING_WORDS = ['Product.', 'Launch.', 'App.', 'AI.'];
 const TRUST_ITEMS = [
   { label: 'VIT Bhopal', icon: GraduationCap },
   { label: "GSSoC '26", icon: Sparkles },
@@ -21,24 +22,54 @@ const TRUST_ITEMS = [
   { label: 'AI / Security', icon: ShieldCheck },
 ];
 
-/* Signature "From Idea to Product." showcase band flowing right after the editorial portrait intro */
+/* Signature "From Idea to [Product/Launch/App/AI]" cycling band inspired by reference video 2 */
 export function IdeaShowcaseSection({ onOpenContact, onSelectProject }) {
+  const [wordIdx, setWordIdx] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setWordIdx((i) => (i + 1) % ROTATING_WORDS.length);
+    }, 2400);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <section
       id="idea"
       className="relative py-20 sm:py-28 lg:py-32 overflow-hidden bg-[#F4F4F1] dark:bg-[#0B0D0A] transition-colors duration-300"
     >
+      {/* Subtle architectural concentric ring accent */}
+      <div className="pointer-events-none hidden sm:block absolute top-10 left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full border border-dashed border-black/[0.06] dark:border-[#D9FF2F]/[0.08]" />
+
       <div className="relative z-10 max-w-5xl mx-auto px-5 text-center">
+        <p className="font-script text-3xl sm:text-4xl font-semibold text-[#0E4F33] dark:text-[#D9FF2F] mb-1">
+          Build with craft
+        </p>
         <motion.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display font-medium text-[clamp(3rem,8vw,6.4rem)] leading-[0.96] tracking-[-0.045em] text-[#111310] dark:text-white"
+          className="font-display font-medium text-[clamp(3rem,8vw,6.4rem)] leading-[0.98] tracking-[-0.045em] text-[#111310] dark:text-white"
         >
           From Idea
           <br />
-          to <span className="lime-highlight">Product.</span>
+          to{' '}
+          <span className="inline-block relative min-w-[3.4ch] text-left">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={ROTATING_WORDS[wordIdx]}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -18 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="lime-highlight inline-flex items-center"
+              >
+                {ROTATING_WORDS[wordIdx]}
+                <span className="inline-block w-[3px] h-[0.76em] bg-[#073822] ml-1 animate-pulse rounded-full" />
+              </motion.span>
+            </AnimatePresence>
+          </span>
         </motion.h2>
       </div>
 

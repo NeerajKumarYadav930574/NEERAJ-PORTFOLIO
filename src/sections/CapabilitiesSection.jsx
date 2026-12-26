@@ -14,6 +14,9 @@ export function CapabilitiesSection() {
             <span className="w-2 h-2 rounded-full bg-[#0E4F33] dark:bg-[#D9FF2F]" />
             Capabilities
           </div>
+          <p className="font-script text-3xl sm:text-4xl font-semibold text-[#0E4F33] dark:text-[#D9FF2F] mb-0.5">
+            My toolkit
+          </p>
           <h2 className="font-display font-medium text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[1.03] tracking-[-0.03em] dark:text-white">
             One developer.
             <br />

@@ -28,6 +28,7 @@ export default function App() {
     }
   });
   const [loaded, setLoaded] = useState(false);
+  const [loaderKey, setLoaderKey] = useState(0);
   const [activeSection, setActiveSection] = useState('home');
   const [selectedProject, setSelectedProject] = useState(null);
   const [contactOpen, setContactOpen] = useState(false);
@@ -36,6 +37,10 @@ export default function App() {
   const [ghStats, setGhStats] = useState({ repos: PROFILE.repoCount, followers: 2 });
 
   const handleLoaderComplete = useCallback(() => setLoaded(true), []);
+  const handleReplayIntro = useCallback(() => {
+    setLoaded(false);
+    setLoaderKey((k) => k + 1);
+  }, []);
 
   // Top live scroll progress hairline
   const { scrollYProgress } = useScroll();
@@ -115,8 +120,18 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F4F4F1] dark:bg-[#0B0D0A] text-[#111310] dark:text-[#F3F4EF] relative overflow-x-clip transition-colors duration-300">
-      <LoaderScreen onComplete={handleLoaderComplete} />
+      <LoaderScreen key={loaderKey} onComplete={handleLoaderComplete} />
       <CustomCursor />
+
+      {/* Ultra-subtle editorial film grain texture overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[4] opacity-[0.028] dark:opacity-[0.04]"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+        }}
+      />
 
       <motion.div
         style={{ scaleX }}
@@ -167,6 +182,7 @@ export default function App() {
         ghStats={ghStats}
         onOpenContact={() => setContactOpen(true)}
         onOpenResume={() => setResumeOpen(true)}
+        onReplayIntro={handleReplayIntro}
       />
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />

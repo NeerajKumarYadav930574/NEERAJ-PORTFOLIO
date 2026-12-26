@@ -5,6 +5,7 @@
   --font-display: "Inter Tight", "DM Sans", system-ui, sans-serif;
   --font-sans: "DM Sans", "Inter Tight", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-script: "Caveat", cursive;
 
   --color-canvas: #F4F4F1;
   --color-surface: #ECECE7;

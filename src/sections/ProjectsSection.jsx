@@ -27,6 +27,9 @@ export function ProjectsSection({ repoCount, onSelectProject }) {
             <span className="w-2 h-2 rounded-full bg-[#0E4F33] dark:bg-[#D9FF2F]" />
             Selected Work
           </div>
+          <p className="font-script text-3xl sm:text-4xl font-semibold text-[#0E4F33] dark:text-[#D9FF2F] mb-0.5">
+            My work
+          </p>
           <h2 className="font-display font-medium text-[clamp(2.35rem,5vw,4.2rem)] leading-[1.02] tracking-[-0.035em] text-[#111310] dark:text-white">
             Real projects
             <br />
