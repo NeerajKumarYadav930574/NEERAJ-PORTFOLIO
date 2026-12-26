@@ -11,8 +11,8 @@ export const PROFILE = {
   phone: '9305745702',
   githubUrl: 'https://github.com/NeerajKumarYadav930574',
   githubHandle: 'github.com/NeerajKumarYadav930574',
-  linkedinUrl: 'https://www.linkedin.com/in/neeraj-kumar-062901309/',
-  linkedinHandle: 'linkedin.com/in/neeraj-kumar-062901309/',
+  linkedinUrl: 'https://www.linkedin.com/in/neeraj-kumar-yadav-062901309/',
+  linkedinHandle: 'linkedin.com/in/neeraj-kumar-yadav-062901309/',
   portraitUrl: '/images/neeraj-portrait.jpg',
   avatarUrl: 'https://avatars.githubusercontent.com/u/245502078?v=4',
   repoCount: 14,
@@ -84,7 +84,7 @@ export const HIGHLIGHTS = [
       'Our team received Special Recognition and a ₹1,00,000 cash prize at Health-a-thon 2026, IIT Bombay (28 Nov 2026)—shortlisted among the Top 30 finalist teams for ClinIQ, supporting real-world collaboration between patients and healthcare professionals.',
     meta: 'TOP 30 FINALIST · SPECIAL RECOGNITION · ₹1,00,000 · IIT BOMBAY',
     linkLabel: 'View credentials on LinkedIn',
-    linkUrl: 'https://www.linkedin.com/in/neeraj-kumar-062901309/',
+    linkUrl: 'https://www.linkedin.com/in/neeraj-kumar-yadav-062901309/',
   },
   {
     id: 'pinnacle',
@@ -114,7 +114,7 @@ export const HIGHLIGHTS = [
       'Pursuing B.Tech in Computer Science Engineering at VIT Bhopal University (2025 – Ongoing), focused on Data Structures, Web Development, AI/ML, and Cybersecurity.',
     meta: 'B.TECH CSE · VIT BHOPAL · 2025 – ONGOING',
     linkLabel: 'View credentials on LinkedIn',
-    linkUrl: 'https://www.linkedin.com/in/neeraj-kumar-062901309/',
+    linkUrl: 'https://www.linkedin.com/in/neeraj-kumar-yadav-062901309/',
   },
   {
     id: 'hackerrank',
