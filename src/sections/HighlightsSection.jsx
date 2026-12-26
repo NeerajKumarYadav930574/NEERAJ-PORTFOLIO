@@ -9,7 +9,7 @@ export function HighlightsSection() {
   const currentHighlight = HIGHLIGHTS[activeHighlight];
 
   return (
-    <section className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-20">
+    <section className="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
       <div
         onPointerMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
@@ -20,7 +20,7 @@ export function HighlightsSection() {
           });
         }}
         onPointerLeave={() => setHlSpot((s) => ({ ...s, active: false }))}
-        className="relative rounded-[34px] bg-[#111310] dark:bg-[#131712] text-white px-6 sm:px-14 py-16 sm:py-24 text-center subtle-dark-grid border border-transparent dark:border-white/10 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.28)]"
+        className="relative rounded-[28px] bg-[#111310] dark:bg-[#131712] text-white px-6 sm:px-10 py-12 sm:py-16 text-center subtle-dark-grid border border-transparent dark:border-white/10 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.24)]"
       >
         {/* Live cursor spotlight */}
         <div

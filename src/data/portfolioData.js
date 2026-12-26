@@ -1,6 +1,6 @@
 export const PROFILE = {
   name: 'Neeraj Kumar Yadav',
-  shortName: 'neeraj',
+  shortName: 'Neeraj',
   role: 'CS Student · Full-Stack, AI/ML & Fintech Developer',
   college: 'VIT Bhopal',
   collegeFull: 'VIT Bhopal University',

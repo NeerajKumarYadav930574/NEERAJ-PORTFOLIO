@@ -16,11 +16,11 @@ export function CtaSection({ onOpenContact }) {
   }, []);
 
   return (
-    <section id="contact" className="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-14">
-      <div className="relative rounded-[36px] bg-[#111310] dark:bg-[#131712] text-white px-6 sm:px-14 py-20 sm:py-28 text-center subtle-dark-grid border border-transparent dark:border-white/10 overflow-hidden shadow-[0_28px_70px_rgba(0,0,0,0.28)]">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[220px] bg-[#D9FF2F]/12 blur-[100px] rounded-full" />
+    <section id="contact" className="max-w-5xl mx-auto px-5 sm:px-8 pt-4 pb-10">
+      <div className="relative rounded-[28px] bg-[#111310] dark:bg-[#131712] text-white px-6 sm:px-10 py-12 sm:py-16 text-center subtle-dark-grid border border-transparent dark:border-white/10 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[180px] bg-[#D9FF2F]/12 blur-[90px] rounded-full" />
 
-        <div className="relative z-10 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white text-[#111310] text-xs font-medium shadow-md mb-8">
+        <div className="relative z-10 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white text-[#111310] text-xs font-medium shadow-md mb-6">
           <span className="flex -space-x-1.5">
             <span className="w-4 h-4 rounded-full bg-[#0B3B2B] border border-white" />
             <span className="w-4 h-4 rounded-full bg-[#D9FF2F] border border-white" />
@@ -28,7 +28,7 @@ export function CtaSection({ onOpenContact }) {
           <span>Open for internships &amp; projects</span>
         </div>
 
-        <h2 className="relative z-10 font-display font-bold uppercase text-[clamp(2.5rem,7.2vw,5.8rem)] leading-[0.95] tracking-[-0.04em]">
+        <h2 className="relative z-10 font-display font-bold uppercase text-[clamp(2.2rem,5.4vw,4.3rem)] leading-[0.96] tracking-[-0.04em]">
           HAVE AN IDEA?
           <br />
           <span className="text-white">LET&apos;S </span>
@@ -49,19 +49,19 @@ export function CtaSection({ onOpenContact }) {
           </span>
         </h2>
 
-        <p className="relative z-10 mt-6 text-sm sm:text-[15.5px] text-white/60 max-w-md mx-auto leading-relaxed">
+        <p className="relative z-10 mt-5 text-sm text-white/60 max-w-md mx-auto leading-relaxed">
           Whether you&apos;re hiring an intern, building a hackathon MVP, or collaborating on open source—I reply within 24 hours.
         </p>
 
-        <div className="relative z-10 mt-9 flex flex-wrap items-center justify-center gap-4">
+        <div className="relative z-10 mt-7 flex flex-wrap items-center justify-center gap-4">
           <button
             onClick={onOpenContact}
             className="group inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <span className="h-12 px-7 rounded-full bg-[#D9FF2F] text-[#111310] font-semibold text-sm flex items-center lime-glow group-hover:bg-[#E5FF6E] transition-colors">
+            <span className="h-11 px-6 rounded-full bg-[#D9FF2F] text-[#111310] font-semibold text-sm flex items-center lime-glow group-hover:bg-[#E5FF6E] transition-colors">
               Get in touch
             </span>
-            <span className="w-12 h-12 rounded-full bg-[#D9FF2F] text-[#111310] flex items-center justify-center lime-glow group-hover:translate-x-0.5 transition-transform">
+            <span className="w-11 h-11 rounded-full bg-[#D9FF2F] text-[#111310] flex items-center justify-center lime-glow group-hover:translate-x-0.5 transition-transform">
               <ArrowRight className="w-4 h-4" strokeWidth={2.4} />
             </span>
           </button>
