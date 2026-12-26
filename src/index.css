@@ -41,34 +41,55 @@
   }
 }
 
-/* Signature neon lime highlighter wash behind emerald accent word */
+/* Signature explosive neon lime highlighter wash behind name / accent word */
 .lime-highlight {
   position: relative;
   display: inline-block;
-  color: #0E4F33;
+  color: #073822;
+  font-weight: 700;
   z-index: 1;
+  padding: 0 0.08em;
 }
 
 .dark .lime-highlight {
-  color: #D9FF2F;
-  text-shadow: 0 0 32px rgba(217, 255, 47, 0.25);
+  color: #0B0D0A;
+  font-weight: 700;
+  text-shadow: none;
 }
 
 .lime-highlight::before {
   content: "";
   position: absolute;
-  left: -0.08em;
-  right: -0.06em;
-  top: 0.14em;
-  bottom: 0.08em;
-  background: linear-gradient(90deg, rgba(217, 255, 47, 0.42), rgba(217, 255, 47, 0.22));
-  border-radius: 0.14em;
+  left: -0.04em;
+  right: -0.04em;
+  top: 0.06em;
+  bottom: 0.04em;
+  background: linear-gradient(100deg, #D9FF2F 0%, #EAFF70 50%, #C6FF00 100%);
+  border-radius: 0.16em;
   z-index: -1;
+  box-shadow: 0 0 28px rgba(217, 255, 47, 0.72), 0 0 58px rgba(217, 255, 47, 0.34), 0 8px 22px rgba(11, 59, 43, 0.14);
 }
 
 .dark .lime-highlight::before {
-  background: linear-gradient(90deg, rgba(217, 255, 47, 0.16), rgba(16, 185, 129, 0.14));
-  border: 1px solid rgba(217, 255, 47, 0.18);
+  background: linear-gradient(100deg, #D9FF2F 0%, #E7FF64 55%, #C8FF00 100%);
+  border: none;
+  box-shadow: 0 0 34px rgba(217, 255, 47, 0.65), 0 0 72px rgba(217, 255, 47, 0.28);
+}
+
+/* Explosive shimmer burst sweeping across name highlight */
+@keyframes burst-glow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+.animate-burst-glow {
+  animation: burst-glow 3.2s ease-in-out infinite;
 }
 
 /* Live breathing ambient aura blobs behind hero */

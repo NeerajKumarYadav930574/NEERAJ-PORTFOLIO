@@ -26,7 +26,7 @@ export function IdeaShowcaseSection({ onOpenContact, onSelectProject }) {
   return (
     <section
       id="idea"
-      className="relative py-16 sm:py-24 lg:py-28 overflow-hidden bg-[#F4F4F1] dark:bg-[#0B0D0A] transition-colors duration-300"
+      className="relative py-20 sm:py-28 lg:py-32 overflow-hidden bg-[#F4F4F1] dark:bg-[#0B0D0A] transition-colors duration-300"
     >
       <div className="relative z-10 max-w-5xl mx-auto px-5 text-center">
         <motion.h2

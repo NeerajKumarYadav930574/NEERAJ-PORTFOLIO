@@ -3,20 +3,26 @@ import { motion } from 'framer-motion';
 import { Download } from 'lucide-react';
 import { PROFILE, RESUME_DATA } from '../data/portfolioData';
 
-/* Tilted floating paper resume card with glowing lime 'resume.pdf' button (matching user's reference image!) */
+/* Tilted floating paper resume card seamlessly receiving the glowing lime ribbon straight from ProcessJourney */
 export function ResumeSection({ onOpenResume }) {
   return (
     <section
       id="resume"
-      className="relative max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 flex flex-col items-center justify-center overflow-hidden"
+      className="relative bg-[#F4F4F1] dark:bg-[#0B0D0A] px-5 sm:px-8 pt-0 pb-20 sm:pb-28 flex flex-col items-center justify-center overflow-hidden transition-colors duration-300"
     >
-      {/* Subtle vertical connecting line with glowing node dot mirroring the reference */}
-      <div className="pointer-events-none flex flex-col items-center mb-6">
-        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A5E57] dark:text-white/50 mb-2">
+      {/* Continuous glowing neon-lime ribbon line dropping straight from exact center bottom of ProcessJourney */}
+      <div className="pointer-events-none flex flex-col items-center mb-5">
+        <div
+          className="w-[6px] h-20 sm:h-24 bg-[#D9FF2F]"
+          style={{ boxShadow: '0 0 14px rgba(217, 255, 47, 0.72)' }}
+        />
+        <div className="relative flex items-center justify-center -mt-1.5">
+          <span className="animate-ping absolute inline-flex h-6 w-6 rounded-full bg-[#D9FF2F]/50" />
+          <span className="relative w-3.5 h-3.5 rounded-full bg-[#D9FF2F] border-2 border-[#0B3B2B] shadow-[0_0_18px_rgba(217,255,47,0.95)]" />
+        </div>
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A5E57] dark:text-white/55 mt-3">
           ~/resume.pdf
         </span>
-        <div className="w-[2px] h-10 bg-gradient-to-b from-transparent via-[#0E4F33] dark:via-[#D9FF2F] to-[#D9FF2F]" />
-        <span className="w-2.5 h-2.5 rounded-full bg-[#D9FF2F] shadow-[0_0_16px_rgba(217,255,47,0.9)]" />
       </div>
 
       {/* Tilted layered floating paper stack */}
@@ -44,7 +50,6 @@ export function ResumeSection({ onOpenResume }) {
 
         {/* Main crisp white floating resume sheet */}
         <div className="relative w-[300px] sm:w-[360px] bg-white text-[#111310] rounded-2xl p-6 sm:p-7 shadow-[0_28px_70px_rgba(17,19,16,0.22)] dark:shadow-[0_32px_80px_rgba(0,0,0,0.65)] border border-black/10 -rotate-[2.5deg] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-0 group-hover:-translate-y-2">
-          {/* Header */}
           <div className="text-center pb-3 border-b border-black/10">
             <h3 className="font-display font-bold text-[17px] tracking-tight uppercase text-[#111310]">
               {PROFILE.name}
@@ -54,12 +59,10 @@ export function ResumeSection({ onOpenResume }) {
             </p>
           </div>
 
-          {/* Summary snippet */}
           <p className="text-[9.5px] leading-relaxed text-[#3F433D] mt-3">
             {RESUME_DATA.summary}
           </p>
 
-          {/* Education (no CGPA!) */}
           <div className="mt-3.5">
             <p className="font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#111310] mb-1">
               Education
@@ -72,7 +75,6 @@ export function ResumeSection({ onOpenResume }) {
             ))}
           </div>
 
-          {/* Experience */}
           <div className="mt-3.5">
             <p className="font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#111310] mb-1">
               Experience
@@ -87,7 +89,6 @@ export function ResumeSection({ onOpenResume }) {
             ))}
           </div>
 
-          {/* Projects */}
           <div className="mt-3.5">
             <p className="font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#111310] mb-1">
               Projects
@@ -101,11 +102,10 @@ export function ResumeSection({ onOpenResume }) {
             </div>
           </div>
 
-          {/* Bottom soft fade into pill */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white via-white/80 to-transparent rounded-b-2xl" />
         </div>
 
-        {/* Signature floating glowing pill CTA overlapping bottom center */}
+        {/* Floating glowing pill CTA overlapping bottom center */}
         <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-20">
           <span className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#D9FF2F] text-[#111310] font-mono text-xs font-bold tracking-wide shadow-[0_12px_32px_rgba(217,255,47,0.52)] border border-[#111310]/10 group-hover:bg-[#E5FF6E] group-hover:scale-105 transition-all">
             <Download className="w-3.5 h-3.5" strokeWidth={2.5} />

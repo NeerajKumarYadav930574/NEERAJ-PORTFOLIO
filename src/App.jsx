@@ -9,14 +9,12 @@ import { ResumeModal } from './components/ResumeModal';
 import { AssistantWidget } from './components/AssistantWidget';
 import { LoaderScreen } from './components/LoaderScreen';
 import { CustomCursor } from './components/CustomCursor';
-import { HeroSection } from './sections/HeroSection';
+import { AboutSection } from './sections/AboutSection';
 import { IdeaShowcaseSection } from './sections/IdeaShowcaseSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { CapabilitiesSection } from './sections/CapabilitiesSection';
-import { AboutSection } from './sections/AboutSection';
 import { ResumeSection } from './sections/ResumeSection';
 import { HighlightsSection } from './sections/HighlightsSection';
-import { FaqSection } from './sections/FaqSection';
 import { CtaSection } from './sections/CtaSection';
 import { GalleryMarquee } from './sections/GalleryMarquee';
 import { FooterSection } from './sections/FooterSection';
@@ -99,7 +97,7 @@ export default function App() {
 
   // Track active nav pill on scroll
   useEffect(() => {
-    const ids = ['home', 'work', 'skills', 'about', 'contact'];
+    const ids = ['home', 'work', 'skills', 'resume', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -132,7 +130,8 @@ export default function App() {
         onToggleTheme={() => setDark((v) => !v)}
       />
 
-      <HeroSection
+      {/* Landing Page: Hello, I'm Neeraj Kumar Yadav + hanging ID lanyard */}
+      <AboutSection
         loaded={loaded}
         istTime={istTime}
         repoCount={ghStats.repos}
@@ -152,15 +151,12 @@ export default function App() {
 
       <CapabilitiesSection />
 
+      {/* Deep Emerald Process Ribbon flows straight down into ResumeSection */}
       <ProcessJourney />
-
-      <AboutSection onOpenContact={() => setContactOpen(true)} />
 
       <ResumeSection onOpenResume={() => setResumeOpen(true)} />
 
       <HighlightsSection />
-
-      <FaqSection />
 
       <CtaSection onOpenContact={() => setContactOpen(true)} />
 

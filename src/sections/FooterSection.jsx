@@ -29,7 +29,7 @@ export function FooterSection({ istTime, ghStats, onOpenContact, onOpenResume })
               Navigate
             </p>
             <ul className="space-y-2.5 text-sm text-white/75">
-              {['Home', 'Work', 'Skills', 'About', 'Resume', 'Contact'].map((l) => (
+              {['Home', 'Work', 'Skills', 'Resume', 'Contact'].map((l) => (
                 <li key={l}>
                   {l === 'Resume' ? (
                     <button

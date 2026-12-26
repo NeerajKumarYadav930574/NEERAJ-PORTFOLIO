@@ -31,7 +31,7 @@ export function LanyardCard({ name, role, portraitUrl, college }) {
         <div className="w-6 h-5 -mt-1 z-20 rounded-sm bg-gradient-to-b from-neutral-200 via-neutral-400 to-neutral-200 shadow border border-neutral-400/60" />
 
         {/* Glossy acrylic ID badge framing Neeraj's studio portrait over animated emerald-lime rim */}
-        <div className="relative -mt-1.5 w-[250px] sm:w-[280px] aspect-[3/4] rounded-[22px] p-2 bg-white/40 dark:bg-white/10 backdrop-blur-md border border-white/80 dark:border-white/20 shadow-[0_28px_60px_rgba(11,59,43,0.3),0_8px_18px_rgba(0,0,0,0.16)] dark:shadow-[0_28px_70px_rgba(217,255,47,0.14),0_12px_28px_rgba(0,0,0,0.6)] overflow-hidden">
+        <div className="relative -mt-1.5 w-[250px] sm:w-[280px] aspect-[3/4] rounded-[22px] p-2 bg-white/40 dark:bg-white/10 backdrop-blur-md border border-white/80 dark:border-white/20 shadow-[0_28px_60px_rgba(11,59,43,0.34),0_8px_18px_rgba(0,0,0,0.16)] dark:shadow-[0_28px_70px_rgba(217,255,47,0.18),0_12px_28px_rgba(0,0,0,0.6)] overflow-hidden">
           <div className="relative w-full h-full rounded-[16px] lanyard-aura overflow-hidden flex flex-col justify-between">
             {/* Slot punch notch */}
             <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-30 w-10 h-1.5 rounded-full bg-black/55 border border-white/25" />

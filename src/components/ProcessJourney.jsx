@@ -56,18 +56,19 @@ const STEPS = [
   },
 ];
 
-/* Exact shared path string: starts strictly vertical at (500, 0) and exits strictly vertical at (500, 1140) */
+/* Exact shared path: starts strictly vertical at (500, 0) and exits strictly vertical at x=500 from y=1060..1140 */
 const RIBBON_PATH =
-  'M 500 0 C 500 68, 585 72, 585 150 C 585 232, 415 218, 415 300 C 415 385, 585 370, 585 455 C 585 540, 415 525, 415 610 C 415 695, 585 680, 585 765 C 585 850, 415 835, 415 920 C 415 1000, 500 995, 500 1140';
+  'M 500 0 C 500 68, 585 72, 585 150 C 585 232, 415 218, 415 300 C 415 385, 585 370, 585 455 C 585 540, 415 525, 415 610 C 415 695, 585 680, 585 765 C 585 850, 415 835, 415 920 C 415 995, 500 990, 500 1060 L 500 1140';
 
 export function ProcessJourney() {
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start 85%', 'end 95%'],
+    offset: ['start 95%', 'end 95%'],
   });
 
-  const pathLength = useTransform(scrollYProgress, [0, 0.9], [0.04, 1]);
+  // Completes 100% before the bottom seam enters view — ZERO unmerged gap ever
+  const pathLength = useTransform(scrollYProgress, [0, 0.72], [0.08, 1]);
 
   return (
     <section
@@ -97,17 +98,17 @@ export function ProcessJourney() {
             How I approach every hackathon prototype, research project, and full-stack build—clear steps, solid engineering, real impact.
           </p>
           <a
-            href="#about"
+            href="#resume"
             className="mt-6 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#D9FF2F] hover:text-white border-b border-[#D9FF2F]/50 pb-1 transition-colors"
           >
-            More about my journey
+            Jump to resume
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        {/* Desktop Winding SVG Ribbon Timeline — reaches exact bottom edge at x = 50% */}
+        {/* Desktop Winding SVG Ribbon Timeline */}
         <div className="relative hidden md:block h-[1140px]">
-          {/* Drop Location Pin badge marking the exact origin of the glowing ribbon */}
+          {/* Drop Location Pin badge marking exact origin of the glowing ribbon */}
           <motion.div
             initial={{ opacity: 0, y: -10, scale: 0.85 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -117,7 +118,7 @@ export function ProcessJourney() {
           >
             <div className="relative flex items-center justify-center">
               <span className="animate-ping absolute inline-flex h-12 w-12 rounded-full bg-[#D9FF2F]/35" />
-              <div className="relative w-12 h-12 rounded-full bg-[#D9FF2F] text-[#0B3B2B] shadow-[0_0_28px_rgba(217,255,47,0.65),0_10px_24px_rgba(0,0,0,0.35)] flex items-center justify-center border-2 border-[#0B3B2B]">
+              <div className="relative w-12 h-12 rounded-full bg-[#D9FF2F] text-[#0B3B2B] shadow-[0_0_28px_rgba(217,255,47,0.72),0_10px_24px_rgba(0,0,0,0.35)] flex items-center justify-center border-2 border-[#0B3B2B]">
                 <MapPin className="w-6 h-6" strokeWidth={2.3} />
               </div>
             </div>
@@ -131,6 +132,16 @@ export function ProcessJourney() {
             preserveAspectRatio="none"
             className="w-full h-full pointer-events-none select-none block"
           >
+            {/* Solid vertical bottom segment strictly matching the end of RIBBON_PATH (no fork!) */}
+            <path
+              d="M 500 1060 L 500 1140"
+              stroke="#D9FF2F"
+              strokeWidth="6"
+              vectorEffect="non-scaling-stroke"
+              strokeLinecap="butt"
+              style={{ filter: 'drop-shadow(0 0 8px rgba(217,255,47,0.65))' }}
+            />
+
             {/* Faint guide track */}
             <path
               d={RIBBON_PATH}
@@ -140,7 +151,7 @@ export function ProcessJourney() {
               strokeLinecap="butt"
             />
 
-            {/* Scroll-drawn glowing lime ribbon — exact 6px non-scaling stroke matching AboutSection */}
+            {/* Scroll-drawn glowing lime ribbon */}
             <motion.path
               d={RIBBON_PATH}
               stroke="#D9FF2F"
@@ -149,7 +160,7 @@ export function ProcessJourney() {
               strokeLinecap="butt"
               style={{
                 pathLength,
-                filter: 'drop-shadow(0 0 7px rgba(217,255,47,0.55))',
+                filter: 'drop-shadow(0 0 8px rgba(217,255,47,0.65))',
               }}
             />
           </svg>
