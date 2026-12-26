@@ -43,7 +43,7 @@ export const PROJECTS = [
   {
     id: 'cliniq-plus',
     title: 'CLINIQ+',
-    shortDesc: 'AI-powered diabetes healthcare platform for clinicians & patient monitoring',
+    shortDesc: 'IIT Bombay Health-a-thon 2026 Special Recognition (₹1L Prize) · AI diabetes platform',
     year: '2026',
     category: 'AI / ML',
     image: '/images/cliniq-plus.jpg',
@@ -51,14 +51,14 @@ export const PROJECTS = [
     glow: 'rgba(16, 185, 129, 0.42)',
     github: 'https://github.com/NeerajKumarYadav930574',
     description:
-      'Centralized AI-powered clinical support dashboard built to help doctors monitor and manage diabetes patients effortlessly—bringing together patient records, HbA1c trend analysis, diabetes types, kidney-risk insights, reports, and analytics in one calm interface.',
+      'Award-winning centralized AI-powered clinical support platform presented at Health-a-thon 2026, IIT Bombay (Top 30 Finalist, Special Recognition & ₹1,00,000 cash prize). Helps doctors monitor diabetes patients effortlessly—bringing patient records, HbA1c trends, diabetes types, kidney-risk insights, reports, and analytics into one calm interface.',
     highlights: [
+      'Special Recognition & ₹1,00,000 cash prize at Health-a-thon 2026, IIT Bombay (Top 30 Finalist)',
       'Centralized clinician dashboard consolidating patient histories & lab trends',
       'HbA1c progression curves and automated kidney-risk analytics views',
-      'Diabetes classification tracking with exportable clinical summaries',
-      'Designed for high-clarity triage and fast decision-making',
+      'Built to strengthen collaboration between patients and healthcare professionals',
     ],
-    tags: ['AI / ML', 'Python', 'Analytics', 'Healthcare UI', 'Dashboards'],
+    tags: ['IIT Bombay ₹1L', 'AI / ML', 'Python', 'Analytics', 'Healthcare UI', 'Dashboards'],
   },
   {
     id: 'sentinel',
@@ -255,6 +255,16 @@ export const CAPABILITIES = [
 
 export const HIGHLIGHTS = [
   {
+    id: 'iit-bombay',
+    label: 'IIT Bombay',
+    eyebrow: 'National Recognition · ₹1,00,000 Prize',
+    quote:
+      'Our team received Special Recognition and a ₹1,00,000 cash prize at Health-a-thon 2026, IIT Bombay (28 Nov 2026)—shortlisted among the Top 30 finalist teams for ClinIQ, supporting real-world collaboration between patients and healthcare professionals.',
+    meta: 'TOP 30 FINALIST · SPECIAL RECOGNITION · ₹1,00,000 · IIT BOMBAY',
+    linkLabel: 'View credentials on LinkedIn',
+    linkUrl: 'https://www.linkedin.com/in/neeraj-kumar-062901309/',
+  },
+  {
     id: 'pinnacle',
     label: 'Pinnacle Labs',
     eyebrow: 'Internship Experience',
@@ -400,6 +410,7 @@ export const RESUME_DATA = {
     Areas: 'Data Structures & Algorithms, Full-Stack Web, AI/ML & NLP, Fintech Security, Hackathons',
   },
   certifications: [
+    'Health-a-thon 2026, IIT Bombay — Special Recognition & ₹1,00,000 Cash Prize (Top 30 Finalist, ClinIQ)',
     'HackerRank — Problem Solving & Python (Basics / Intermediate)',
     'VIT Bhopal — Introduction to Problem Solving using Python',
     'Fundamentals of AI / ML Certification',

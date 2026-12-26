@@ -15,7 +15,10 @@ function getReply(question, profile) {
     return `CyberForge is Neeraj's adaptive AI banking fraud prevention & MFA platform built with Python, FastAPI, Isolation Forest ML, MySQL, keystroke biometrics, Haversine impossible-travel checks, and physical ESP32 hardware approval. Live demo: https://cyberforge-kappa.vercel.app`;
   }
   if (q.includes('cliniq')) {
-    return `CLINIQ+ is an AI-powered diabetes healthcare support platform designed for clinicians—bringing together patient records, HbA1c trends, diabetes classification, kidney-risk analytics, and reports in one clean dashboard.`;
+    return `ClinIQ+ won Special Recognition and a ₹1,00,000 cash prize as a Top 30 Finalist at Health-a-thon 2026, IIT Bombay (28 Nov 2026)! It's an AI-powered healthcare platform supporting collaboration between patients and doctors with HbA1c trends, kidney-risk analytics, and centralized patient records.`;
+  }
+  if (q.includes('iit') || q.includes('bombay') || q.includes('prize') || q.includes('award') || q.includes('health-a-thon')) {
+    return `Neeraj's team won Special Recognition and a ₹1,00,000 cash prize at Health-a-thon 2026, held at IIT Bombay (28 November 2026), shortlisted among the Top 30 finalist teams for their healthcare project ClinIQ!`;
   }
   if (q.includes('sentinel') || q.includes('hardware') || q.includes('esp32')) {
     return `Sentinel is an AI digital banking fraud prevention system with real-time 0–100 login/transaction risk scoring and a MicroPython ESP32 OLED hardware token for physical approve/reject verification. Live demo: https://bank-authentication-hardware-token.vercel.app`;
