@@ -27,13 +27,12 @@ export function ProjectsSection({ repoCount, onSelectProject }) {
             <span className="w-2 h-2 rounded-full bg-[#0E4F33] dark:bg-[#D9FF2F]" />
             Selected Work
           </div>
-          <p className="font-script text-3xl sm:text-4xl font-semibold text-[#0E4F33] dark:text-[#D9FF2F] mb-0.5">
-            My work
-          </p>
-          <h2 className="font-display font-medium text-[clamp(2.35rem,5vw,4.2rem)] leading-[1.02] tracking-[-0.035em] text-[#111310] dark:text-white">
-            Real projects
+          <h2 className="font-display font-semibold text-[clamp(2.3rem,4.8vw,4rem)] leading-[1.02] tracking-[-0.038em] text-[#0E100D] dark:text-[#F2F3EE]">
+            Real projects,
             <br />
-            built to solve.
+            <span className="font-serif italic font-normal text-[#0A3825] dark:text-[#D4FA2A]">
+              built to solve.
+            </span>
           </h2>
         </div>
 

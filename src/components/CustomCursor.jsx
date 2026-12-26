@@ -53,8 +53,8 @@ export function CustomCursor() {
         visible ? 'opacity-100' : 'opacity-0'
       } ${
         hovered
-          ? 'w-10 h-10 bg-[#D9FF2F]/25 border-2 border-[#D9FF2F] shadow-[0_0_22px_rgba(217,255,47,0.75)]'
-          : 'w-3.5 h-3.5 bg-[#D9FF2F] border border-[#0B3B2B]/60 shadow-[0_0_14px_rgba(217,255,47,0.85)]'
+          ? 'w-9 h-9 bg-[#D4FA2A]/20 border-[1.5px] border-[#D4FA2A]'
+          : 'w-2.5 h-2.5 bg-[#D4FA2A] border border-[#0E100D]/55'
       } ${pressed ? 'scale-75' : 'scale-100'}`}
     />
   );

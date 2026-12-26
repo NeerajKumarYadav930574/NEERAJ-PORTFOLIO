@@ -14,13 +14,12 @@ export function CapabilitiesSection() {
             <span className="w-2 h-2 rounded-full bg-[#0E4F33] dark:bg-[#D9FF2F]" />
             Capabilities
           </div>
-          <p className="font-script text-3xl sm:text-4xl font-semibold text-[#0E4F33] dark:text-[#D9FF2F] mb-0.5">
-            My toolkit
-          </p>
-          <h2 className="font-display font-medium text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[1.03] tracking-[-0.03em] dark:text-white">
+          <h2 className="font-display font-semibold text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.04] tracking-[-0.035em] text-[#0E100D] dark:text-[#F2F3EE]">
             One developer.
             <br />
-            <span className="text-[#5A5E57] dark:text-white/50">From idea to launch.</span>
+            <span className="font-serif italic font-normal text-[#555952] dark:text-white/55">
+              From idea to launch.
+            </span>
           </h2>
         </div>
         <p className="text-sm text-[#5A5E57] dark:text-white/55 max-w-xs">

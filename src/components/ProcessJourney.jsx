@@ -89,13 +89,15 @@ export function ProcessJourney() {
             </span>
             Process
           </div>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-medium leading-[1.03] tracking-[-0.03em] text-white">
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-semibold leading-[1.04] tracking-[-0.035em] text-white">
             From idea to launch,
             <br />
-            step by step.
+            <span className="font-serif italic font-normal text-[#D4FA2A]">
+              step by step.
+            </span>
           </h2>
-          <p className="mt-5 text-[15px] text-white/68 max-w-md leading-relaxed">
-            How I approach every hackathon prototype, research project, and full-stack build—clear steps, solid engineering, real impact.
+          <p className="mt-5 text-[15px] text-white/65 max-w-md leading-relaxed">
+            How I take a project from whiteboard sketch to deployed app—clean steps, no bloat.
           </p>
           <a
             href="#resume"

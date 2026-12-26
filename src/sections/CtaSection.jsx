@@ -35,16 +35,15 @@ export function CtaSection({ onOpenContact }) {
           HAVE AN IDEA?
           <br />
           <span className="text-white">LET&apos;S </span>
-          <span className="text-[#D9FF2F] inline-block min-w-[4.5ch] text-left sm:text-center relative">
+          <span className="text-[#D4FA2A] inline-block min-w-[4.5ch] text-left sm:text-center relative">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={CTA_WORDS[ctaWordIdx]}
-                initial={{ opacity: 0.15, y: 14 }}
+                initial={{ opacity: 0.15, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -14 }}
+                exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 className="inline-block"
-                style={{ textShadow: '0 0 36px rgba(217,255,47,0.35)' }}
               >
                 {CTA_WORDS[ctaWordIdx]}
               </motion.span>
