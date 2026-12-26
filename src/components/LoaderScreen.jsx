@@ -3,12 +3,7 @@ import { motion } from 'framer-motion';
 import { Code2, Cpu, ShieldCheck, Terminal, Globe, Database } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
-/* Luxury architectural Portfolio loader faithfully matching the reference (f_01 / f_02):
-   - Deep obsidian canvas with delicate parallel wireframe wave contours
-   - Subtle borderless monochrome developer glyphs floating in depth
-   - Precision 1px Figma bounding box with crisp 6px square anchor handles
-   - Metallic white "Portfolio" wordmark with sculptural glossy chrome-lime torus ring for the "o"
-   - Razor-fine Alex Brush neon-lime signature "Neeraj Yadav" + sweeping underline */
+/* Luxury architectural Portfolio loader with full unclipped signature frame & centered counter above loading line */
 export function LoaderScreen({ onComplete }) {
   const [phase, setPhase] = useState('writing'); // 'writing' -> 'revealed' -> 'exit' -> 'done'
   const [progress, setProgress] = useState(0);
@@ -29,7 +24,7 @@ export function LoaderScreen({ onComplete }) {
     document.body.style.overflow = 'hidden';
 
     const start = performance.now();
-    const duration = 2350;
+    const duration = 2400;
     let raf = 0;
     let t1 = 0;
     let t2 = 0;
@@ -75,7 +70,6 @@ export function LoaderScreen({ onComplete }) {
 
   if (phase === 'done') return null;
 
-  // Borderless subtle ambient icons drifting with zero boxy frames (matching f_02.jpg)
   const ambientIcons = [
     { Icon: Code2, pos: 'top-[13%] left-[14%]', tint: 'text-[#C8F530]/40', rot: -10, blur: '' },
     { Icon: Terminal, pos: 'top-[18%] right-[16%]', tint: 'text-white/22', rot: 7, blur: 'blur-[0.6px]' },
@@ -85,13 +79,11 @@ export function LoaderScreen({ onComplete }) {
     { Icon: Globe, pos: 'top-[44%] right-[5%]', tint: 'text-white/20', rot: 12, blur: 'blur-[0.8px]' },
   ];
 
-  // Delicate parallel wireframe contour field across canvas
   const contourLines = Array.from({ length: 18 }, (_, i) => {
     const y = 80 + i * 26;
     return `M -80 ${y + 210} C 300 ${y - 120}, 620 ${y + 250}, 1020 ${y - 70} S 1380 ${y + 80}, 1540 ${y - 180}`;
   });
 
-  // Concentric latitude arcs mimicking the delicate wireframe sphere on the right of f_02.jpg
   const sphereArcs = Array.from({ length: 10 }, (_, i) => 18 + i * 16);
 
   return (
@@ -123,7 +115,7 @@ export function LoaderScreen({ onComplete }) {
         ))}
       </svg>
 
-      {/* Delicate wireframe globe on the right edge (echoing f_02.jpg) */}
+      {/* Wireframe globe on right edge */}
       <svg
         viewBox="0 0 360 360"
         className="pointer-events-none hidden md:block absolute top-1/2 right-[-4%] lg:right-[3%] -translate-y-1/2 w-[360px] h-[360px] opacity-[0.38]"
@@ -168,14 +160,14 @@ export function LoaderScreen({ onComplete }) {
           <BrandMark className="w-4 h-4 text-[#D4FA2A]" />
           <span className="text-[12px] font-medium tracking-tight">Neeraj Yadav</span>
         </div>
-        <span className="font-mono text-[10.5px] tracking-[0.18em] text-white/45 tabular-nums">
-          {String(progress).padStart(2, '0')} / 100
+        <span className="font-mono text-[10.5px] tracking-[0.18em] text-white/45 uppercase">
+          Portfolio 2026
         </span>
       </div>
 
-      {/* Center Precision Bounding Box + Metallic "Portfolio" + Liquid Glass Torus + Delicate Signature */}
-      <div className="relative z-10 h-[calc(100%-130px)] flex items-center justify-center px-4">
-        <div className="relative px-7 sm:px-14 py-9 sm:py-12 border border-white/[0.12]">
+      {/* Center Precision Bounding Box — generous padding so the ENTIRE signature fits cleanly inside with ZERO cuts */}
+      <div className="relative z-10 h-[calc(100%-155px)] flex items-center justify-center px-4">
+        <div className="relative px-10 sm:px-20 pt-10 sm:pt-12 pb-16 sm:pb-24 border border-white/[0.14] overflow-visible">
           {/* 8 Crisp 6px White Design-Tool Handles */}
           <span className="absolute -top-[3px] -left-[3px] w-1.5 h-1.5 bg-white" />
           <span className="absolute -top-[3px] left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-white" />
@@ -191,13 +183,13 @@ export function LoaderScreen({ onComplete }) {
             initial={{ opacity: 0 }}
             animate={phase !== 'writing' ? { opacity: 1 } : { opacity: 0.15 }}
             transition={{ duration: 0.55 }}
-            className="text-[11px] sm:text-[13px] font-medium text-white/80 tracking-[-0.01em] mb-1.5"
+            className="text-[11px] sm:text-[13px] font-medium text-white/80 tracking-[-0.01em] mb-2"
           >
             CS Student <span className="text-[#D4FA2A]">&amp;</span> Full-Stack / AI Developer
           </motion.p>
 
-          {/* Wordmark row */}
-          <div className="relative flex items-center justify-center">
+          {/* Wordmark + liquid-chrome torus + full unclipped signature */}
+          <div className="relative flex flex-col items-center justify-center overflow-visible">
             <motion.h2
               initial={{ filter: 'blur(14px)', opacity: 0.25 }}
               animate={
@@ -206,13 +198,12 @@ export function LoaderScreen({ onComplete }) {
                   : { filter: 'blur(11px)', opacity: 0.3 }
               }
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display font-extrabold text-[clamp(3.3rem,10.5vw,7.8rem)] leading-[0.88] tracking-[-0.05em] flex items-center"
+              className="font-display font-extrabold text-[clamp(3rem,10vw,7.4rem)] leading-[0.88] tracking-[-0.05em] flex items-center"
             >
               <span className="bg-gradient-to-b from-white via-[#EAECE6] to-[#8C9089] bg-clip-text text-transparent">
                 Portf
               </span>
 
-              {/* Sculptural liquid chrome / lime glass torus ring replacing 'o' (no cartoon letter badge!) */}
               <span className="relative inline-flex items-center justify-center mx-[0.015em] w-[0.72em] h-[0.72em]">
                 <svg viewBox="0 0 120 120" className="w-full h-full overflow-visible" aria-hidden="true">
                   <defs>
@@ -229,9 +220,7 @@ export function LoaderScreen({ onComplete }) {
                       <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.85" />
                     </linearGradient>
                   </defs>
-                  {/* Soft ambient lime depth glow */}
                   <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(212,250,42,0.18)" strokeWidth="22" />
-                  {/* Main liquid-chrome torus */}
                   <motion.path
                     d="M60 14 C89 12, 107 34, 104 60 C102 89, 82 108, 56 105 C28 103, 13 82, 16 56 C18 30, 36 16, 60 14 Z"
                     fill="none"
@@ -241,15 +230,7 @@ export function LoaderScreen({ onComplete }) {
                     transition={{ repeat: Infinity, duration: 18, ease: 'linear' }}
                     style={{ transformOrigin: '60px 60px' }}
                   />
-                  {/* Thin specular accent ring */}
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="38"
-                    fill="none"
-                    stroke="url(#inner-rim)"
-                    strokeWidth="2.2"
-                  />
+                  <circle cx="60" cy="60" r="38" fill="none" stroke="url(#inner-rim)" strokeWidth="2.2" />
                 </svg>
               </span>
 
@@ -258,45 +239,66 @@ export function LoaderScreen({ onComplete }) {
               </span>
             </motion.h2>
 
-            {/* Razor-fine luxury handwritten signature sweeping smoothly across & settling cleanly underneath */}
+            {/* Full unclipped Alex Brush signature positioned cleanly inside the dashed bounding box */}
             <motion.div
-              initial={{ clipPath: 'inset(-15% 105% -15% -8%)' }}
+              initial={{ opacity: 0, y: 0, scale: 1 }}
               animate={{
-                clipPath: 'inset(-15% -10% -15% -8%)',
-                x: phase !== 'writing' ? '16%' : '0%',
-                y: phase !== 'writing' ? '64%' : '6%',
-                scale: phase !== 'writing' ? 0.62 : 1,
+                opacity: 1,
+                x: phase !== 'writing' ? '14%' : '0%',
+                y: phase !== 'writing' ? '6%' : '-44%',
+                scale: phase !== 'writing' ? 0.64 : 0.96,
               }}
               transition={{
-                clipPath: { duration: 1.05, ease: [0.38, 0, 0.2, 1] },
-                x: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
-                y: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
-                scale: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+                opacity: { duration: 0.45 },
+                x: { duration: 0.62, ease: [0.22, 1, 0.36, 1] },
+                y: { duration: 0.62, ease: [0.22, 1, 0.36, 1] },
+                scale: { duration: 0.62, ease: [0.22, 1, 0.36, 1] },
               }}
-              className="pointer-events-none absolute inset-0 overflow-visible flex flex-col items-center justify-center"
+              className="pointer-events-none relative -mb-14 sm:-mb-20 mt-1 flex flex-col items-center overflow-visible"
             >
               <span
-                className="font-script text-[clamp(3rem,8.8vw,6.4rem)] leading-none text-[#D4FA2A] whitespace-nowrap -rotate-[5deg] px-6"
-                style={{ textShadow: '0 0 18px rgba(212,250,42,0.32)' }}
+                className="font-script text-[clamp(2.8rem,7.8vw,5.8rem)] leading-[1.15] text-[#D4FA2A] whitespace-nowrap -rotate-[4deg] inline-block px-8 py-1"
+                style={{ textShadow: '0 0 18px rgba(212,250,42,0.3)' }}
               >
                 Neeraj Yadav
               </span>
-              <span className="block w-[78%] h-[1.5px] bg-gradient-to-r from-transparent via-[#D4FA2A]/90 to-[#D4FA2A]/40 -rotate-[4.5deg] -mt-2" />
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                className="block w-[72%] h-[1.5px] bg-gradient-to-r from-transparent via-[#D4FA2A]/95 to-[#D4FA2A]/45 -rotate-[4deg] -mt-3 origin-left"
+              />
             </motion.div>
           </div>
         </div>
       </div>
 
-      {/* Bottom ultra-minimal progress rule */}
-      <div className="relative z-10 px-6 sm:px-10 pb-6 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] text-white/35">
-        <span>VIT Bhopal</span>
-        <div className="w-36 sm:w-52 h-[1.5px] bg-white/10 overflow-hidden">
-          <div
-            className="h-full bg-[#D4FA2A] transition-[width] duration-75 ease-linear"
-            style={{ width: `${progress}%` }}
-          />
+      {/* Bottom progress bar WITH crisp percentage counting right ABOVE the loading line */}
+      <div className="relative z-10 px-6 sm:px-10 pb-7 flex items-end justify-between gap-4">
+        <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.2em] text-white/35 pb-0.5">
+          VIT Bhopal
+        </span>
+
+        <div className="flex flex-col items-center mx-auto w-full max-w-[240px] sm:max-w-[280px]">
+          <div className="w-full flex items-baseline justify-between mb-2">
+            <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/40">
+              Loading
+            </span>
+            <span className="font-mono text-sm font-medium text-[#D4FA2A] tabular-nums">
+              {String(progress).padStart(2, '0')}%
+            </span>
+          </div>
+          <div className="w-full h-[2px] bg-white/12 overflow-hidden">
+            <div
+              className="h-full bg-[#D4FA2A] shadow-[0_0_12px_rgba(212,250,42,0.7)] transition-[width] duration-75 ease-linear"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
         </div>
-        <span className="hidden sm:inline">Lucknow / Bhopal</span>
+
+        <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.2em] text-white/35 pb-0.5">
+          Lucknow / Bhopal
+        </span>
       </div>
     </motion.div>
   );
